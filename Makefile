@@ -1,6 +1,9 @@
 install:
 	uv sync
 
+build-css:
+	uv run python manage.py tailwind build --force
+
 collectstatic:
 	uv run python manage.py collectstatic --noinput
 
@@ -10,9 +13,9 @@ migrate:
 build:
 	./build.sh
 
-setup: install collectstatic migrate
+setup: install build-css collectstatic migrate
 
 render-start:
 	uv run gunicorn task_manager.wsgi
 
-.PHONY: install collectstatic migrate build setup render-start
+.PHONY: install build-css collectstatic migrate build setup render-start

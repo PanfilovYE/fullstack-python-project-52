@@ -1,0 +1,57 @@
+{% load tailwind_cli %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Менеджер задач{% endblock %}</title>
+  {% tailwind_css %}
+</head>
+<body class="min-h-screen flex flex-col bg-gray-50 text-gray-900">
+  <header class="bg-white shadow-sm border-b border-gray-200">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-8">
+        <a href="{% url 'index' %}" class="text-xl font-bold text-gray-900 hover:text-blue-600 transition-colors">
+          Менеджер задач
+        </a>
+        <div class="flex items-center space-x-6">
+          <a href="#" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
+            Пользователи
+          </a>
+        </div>
+      </div>
+
+      <div class="flex items-center space-x-4">
+        <a href="#" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
+          Вход
+        </a>
+        <a href="#" class="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 transition-colors">
+          Регистрация
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    {% if messages %}
+      <div class="mb-6 space-y-2">
+        {% for message in messages %}
+          <div role="alert" class="p-4 rounded-md border {% if message.tags == 'error' %}bg-red-50 border-red-200 text-red-800{% elif message.tags == 'success' %}bg-green-50 border-green-200 text-green-800{% else %}bg-blue-50 border-blue-200 text-blue-800{% endif %}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="bg-white border-t border-gray-200 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 text-center text-sm text-gray-500">
+      <a href="https://hexlet.io" target="_blank" rel="noopener noreferrer" class="hover:text-gray-700">
+        Hexlet
+      </a>
+    </div>
+  </footer>
+</body>
+</html>
