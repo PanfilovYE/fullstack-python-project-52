@@ -28,6 +28,17 @@
 
         <div class="text-gray-500">Дата создания</div>
         <div class="text-gray-900">{{ task.created_at|date:"d.m.Y H:i" }}</div>
+
+        <div class="text-gray-500">Метки</div>
+        <div class="text-gray-900">
+          {% if task.labels.all %}
+            <ul class="list-disc list-inside space-y-1">
+              {% for label in task.labels.all %}
+                <li>{{ label.name }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
       </div>
 
       <div class="pt-4 flex items-center space-x-4 text-sm font-medium">
