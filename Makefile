@@ -22,3 +22,6 @@ render-start:
 
 test:
 	uv run python manage.py test
+
+lint:
+	uv run ruff check .
