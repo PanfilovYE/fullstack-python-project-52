@@ -18,7 +18,7 @@ ALLOWED_HOSTS = [
     for h in os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1,webserver").split(",")
     if h.strip()
 ]
-for host in ("localhost", "127.0.0.1", "webserver"):
+for host in ("localhost", "127.0.0.1", "webserver", "app", "0.0.0.0"):
     if host not in ALLOWED_HOSTS:
         ALLOWED_HOSTS.append(host)
 
@@ -26,6 +26,7 @@ CSRF_TRUSTED_ORIGINS = [
     "http://localhost:8000",
     "http://127.0.0.1:8000",
     "http://webserver:8000",
+    "http://app:8000",
     "https://*.amvera.tech",
 ]
 
