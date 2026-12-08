@@ -8,7 +8,7 @@ from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
 from task_manager.mixins import SelfUserPermissionMixin
-from task_manager.users.forms import CustomUserCreationForm
+from task_manager.users.forms import CustomUserChangeForm, CustomUserCreationForm
 
 
 class UserListView(ListView):
@@ -28,7 +28,7 @@ class UserCreateView(SuccessMessageMixin, CreateView):
 
 class UserUpdateView(SelfUserPermissionMixin, SuccessMessageMixin, UpdateView):
     model = User
-    form_class = CustomUserCreationForm
+    form_class = CustomUserChangeForm
     template_name = 'users/update.html'
     success_url = reverse_lazy('users:index')
     success_message = 'Пользователь успешно изменен'
