@@ -11,23 +11,13 @@
   <header class="bg-white shadow-sm border-b border-gray-200">
     <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       <div class="flex items-center space-x-8">
-        <a href="{% url 'index' %}" class="text-xl font-bold text-gray-900 hover:text-blue-600 transition-colors">
-          Менеджер задач
-        </a>
+        <a href="{% url 'index' %}" class="text-xl font-bold text-gray-900 hover:text-blue-600 transition-colors">Менеджер задач</a>
         <div class="flex items-center space-x-6">
-          <a href="{% url 'users:index' %}" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
-            Пользователи
-          </a>
+          <a href="{% url 'users:index' %}" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">Пользователи</a>
           {% if user.is_authenticated %}
-            <a href="{% url 'statuses:index' %}" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
-              Статусы
-            </a>
-            <a href="{% url 'labels:index' %}" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
-              Метки
-            </a>
-            <a href="{% url 'tasks:index' %}" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
-              Задачи
-            </a>
+            <a href="{% url 'statuses:index' %}" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">Статусы</a>
+            <a href="{% url 'labels:index' %}" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">Метки</a>
+            <a href="{% url 'tasks:index' %}" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">Задачи</a>
           {% endif %}
         </div>
       </div>
@@ -36,17 +26,11 @@
         {% if user.is_authenticated %}
           <form method="post" action="{% url 'logout' %}">
             {% csrf_token %}
-            <button type="submit" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors cursor-pointer">
-              Выход
-            </button>
+            <button type="submit" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors cursor-pointer">Выход</button>
           </form>
         {% else %}
-          <a href="{% url 'login' %}" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
-            Вход
-          </a>
-          <a href="{% url 'users:create' %}" class="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 transition-colors">
-            Регистрация
-          </a>
+          <a href="{% url 'login' %}" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">Вход</a>
+          <a href="{% url 'users:create' %}" class="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 transition-colors">Регистрация</a>
         {% endif %}
       </div>
     </nav>
@@ -68,9 +52,7 @@
 
   <footer class="bg-white border-t border-gray-200 mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 text-center text-sm text-gray-500">
-      <a href="https://hexlet.io" target="_blank" rel="noopener noreferrer" class="hover:text-gray-700">
-        Hexlet
-      </a>
+      <a href="https://hexlet.io" target="_blank" rel="noopener noreferrer" class="hover:text-gray-700">Hexlet</a>
     </div>
   </footer>
 </body>

@@ -3,43 +3,33 @@
 {% block content %}
   <div class="flex items-center justify-between mb-6">
     <h1 class="text-2xl sm:text-3xl font-bold text-gray-900">Задачи</h1>
-    <a href="{% url 'tasks:create' %}" class="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 transition-colors">
-      Создать задачу
-    </a>
+    <a href="{% url 'tasks:create' %}" class="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 transition-colors">Создать задачу</a>
   </div>
 
   <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-6">
     <form method="get" class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
       <div>
-        <label for="{{ filter.form.status.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
-          {{ filter.form.status.label }}
-        </label>
+        <label for="{{ filter.form.status.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ filter.form.status.label }}</label>
         {{ filter.form.status }}
       </div>
 
       <div>
-        <label for="{{ filter.form.executor.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
-          {{ filter.form.executor.label }}
-        </label>
+        <label for="{{ filter.form.executor.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ filter.form.executor.label }}</label>
         {{ filter.form.executor }}
       </div>
 
       <div>
-        <label for="{{ filter.form.label.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
-          {{ filter.form.label.label }}
-        </label>
+        <label for="{{ filter.form.label.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ filter.form.label.label }}</label>
         {{ filter.form.label }}
       </div>
 
       <div class="flex flex-col space-y-3">
-        <label for="{{ filter.form.self_tasks.id_for_label }}" class="inline-flex items-center space-x-2 text-sm font-medium text-gray-700 cursor-pointer">
+        <div class="inline-flex items-center space-x-2">
           {{ filter.form.self_tasks }}
-          <span>{{ filter.form.self_tasks.label }}</span>
-        </label>
+          <label for="{{ filter.form.self_tasks.id_for_label }}" class="text-sm font-medium text-gray-700 cursor-pointer">{{ filter.form.self_tasks.label }}</label>
+        </div>
         <div>
-          <button type="submit" class="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 transition-colors cursor-pointer">
-            Показать
-          </button>
+          <button type="submit" class="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 transition-colors cursor-pointer">Показать</button>
         </div>
       </div>
     </form>
