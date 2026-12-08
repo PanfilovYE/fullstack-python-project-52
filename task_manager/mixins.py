@@ -22,3 +22,16 @@ class SelfUserPermissionMixin(CustomLoginRequiredMixin, UserPassesTestMixin):
             return super().handle_no_permission()
         messages.error(self.request, self.self_permission_denied_message)
         return redirect('users:index')
+
+
+class AuthorPermissionMixin(CustomLoginRequiredMixin, UserPassesTestMixin):
+    author_permission_denied_message = 'Задачу может удалить только ее автор'
+
+    def test_func(self):
+        return self.get_object().author == self.request.user
+
+    def handle_no_permission(self):
+        if not self.request.user.is_authenticated:
+            return super().handle_no_permission()
+        messages.error(self.request, self.author_permission_denied_message)
+        return redirect('tasks:index')

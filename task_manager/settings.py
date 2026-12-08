@@ -27,6 +27,7 @@ INSTALLED_APPS = [
     'django_tailwind_cli',
     'task_manager.users',
     'task_manager.statuses',
+    'task_manager.tasks',
 ]
 
 MIDDLEWARE = [
