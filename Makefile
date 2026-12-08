@@ -15,13 +15,15 @@ build:
 
 setup: install build-css collectstatic migrate
 
-render-start:
-	uv run gunicorn task_manager.wsgi
+start:
+	uv run gunicorn task_manager.wsgi:application --bind 0.0.0.0:$${PORT:-8000}
 
-.PHONY: install build-css collectstatic migrate build setup render-start
+render-start: start
 
 test:
 	uv run python manage.py test
 
 lint:
 	uv run ruff check .
+
+.PHONY: install build-css collectstatic migrate build setup start render-start test lint
