@@ -10,5 +10,6 @@ dependencies = [
     "gunicorn>=27.0.1",
     "psycopg2-binary>=2.9.13",
     "python-dotenv>=1.2.4",
+    "sentry-sdk[django]>=3.0.2",
     "whitenoise>=6.12.0",
 ]

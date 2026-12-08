@@ -2,6 +2,8 @@
 #    uv export --no-hashes --no-dev
 asgiref==3.13.0
     # via django
+certifi==2026.11.20
+    # via sentry-sdk
 click==8.5.1
     # via
     #   django-click
@@ -28,9 +30,13 @@ python-dotenv==1.2.4
     # via fullstack-python-project-52
 semver==3.2.1
     # via django-tailwind-cli
+sentry-sdk==3.0.2
+    # via fullstack-python-project-52
 sqlparse==0.6.1
     # via django
 tzdata==2026.6 ; sys_platform == 'win32'
     # via django
+urllib3==2.8.0
+    # via sentry-sdk
 whitenoise==6.12.0
     # via fullstack-python-project-52
