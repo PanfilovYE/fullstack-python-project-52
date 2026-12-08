@@ -7,3 +7,5 @@ __pycache__/
 
 .django_tailwind_cli/
 assets/css/tailwind.css
+
+.ruff_cache/
