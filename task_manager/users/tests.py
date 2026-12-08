@@ -40,6 +40,8 @@ class UserCRUDTestCase(TestCase):
             "first_name": "ИванОбновленный",
             "last_name": "Петров",
             "username": "ivan_petrov",
+            "password1": "NewPass123!",
+            "password2": "NewPass123!",
         }
         response = self.client.post(
             reverse("users:update", args=[self.user1.pk]),
