@@ -11,10 +11,13 @@ dj-database-url==3.1.2
 django==6.1.4
     # via
     #   dj-database-url
+    #   django-filter
     #   django-tailwind-cli
     #   fullstack-python-project-52
 django-click==2.5.0
     # via django-tailwind-cli
+django-filter==26.2
+    # via fullstack-python-project-52
 django-tailwind-cli==4.10.1
     # via fullstack-python-project-52
 gunicorn==27.0.1
