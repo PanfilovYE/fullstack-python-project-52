@@ -4,10 +4,7 @@ meta:
     name: pip
     version: 3.12
 
-build:
-  additionalCommands: python manage.py collectstatic --noinput && python manage.py migrate
-
 run:
-  command: gunicorn task_manager.wsgi:application --bind 0.0.0.0:80
+  command: python manage.py collectstatic --noinput && python manage.py migrate && gunicorn task_manager.wsgi:application --bind 0.0.0.0:80
   containerPort: 80
   persistenceMount: /data
