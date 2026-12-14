@@ -21,6 +21,13 @@ class TaskListView(CustomLoginRequiredMixin, FilterView):
     context_object_name = 'tasks'
     ordering = ['id']
 
+    def get_queryset(self):
+        return (
+            super()
+            .get_queryset()
+            .select_related('status', 'author', 'executor')
+        )
+
 
 class TaskDetailView(CustomLoginRequiredMixin, DetailView):
     model = Task

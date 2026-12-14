@@ -2,7 +2,7 @@
 set -o errexit
 
 # скачиваем uv
-curl -LsSf https://astral.sh | sh
+curl -LsSf https://astral.sh/uv/install.sh | sh
 source $HOME/.local/bin/env
 
 # установка зависимостей, сборка стилей, статики и миграции

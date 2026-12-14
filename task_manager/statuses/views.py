@@ -1,11 +1,8 @@
-from django.contrib import messages
 from django.contrib.messages.views import SuccessMessageMixin
-from django.db.models import ProtectedError
-from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
-from task_manager.mixins import CustomLoginRequiredMixin
+from task_manager.mixins import CustomLoginRequiredMixin, ProtectedErrorMixin
 from task_manager.statuses.forms import StatusForm
 from task_manager.statuses.models import Status
 
@@ -33,15 +30,14 @@ class StatusUpdateView(CustomLoginRequiredMixin, SuccessMessageMixin, UpdateView
     success_message = 'Статус успешно изменен'
 
 
-class StatusDeleteView(CustomLoginRequiredMixin, SuccessMessageMixin, DeleteView):
+class StatusDeleteView(
+    CustomLoginRequiredMixin,
+    SuccessMessageMixin,
+    ProtectedErrorMixin,
+    DeleteView,
+):
     model = Status
     template_name = 'statuses/delete.html'
     success_url = reverse_lazy('statuses:index')
     success_message = 'Статус успешно удален'
-
-    def post(self, request, *args, **kwargs):
-        try:
-            return super().post(request, *args, **kwargs)
-        except ProtectedError:
-            messages.error(request, 'Невозможно удалить статус')
-            return redirect(self.success_url)
+    protected_error_message = 'Невозможно удалить статус'

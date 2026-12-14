@@ -1,5 +1,6 @@
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.db.models import ProtectedError
 from django.shortcuts import redirect
 
 
@@ -35,3 +36,14 @@ class AuthorPermissionMixin(CustomLoginRequiredMixin, UserPassesTestMixin):
             return super().handle_no_permission()
         messages.error(self.request, self.author_permission_denied_message)
         return redirect('tasks:index')
+
+
+class ProtectedErrorMixin:
+    protected_error_message = 'Невозможно удалить объект'
+
+    def post(self, request, *args, **kwargs):
+        try:
+            return super().post(request, *args, **kwargs)
+        except ProtectedError:
+            messages.error(request, self.protected_error_message)
+            return redirect(self.success_url)
